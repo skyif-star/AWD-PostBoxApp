@@ -1,0 +1,82 @@
+<div class="ui raised segment">
+  <h2 class="ui header">Search for Postbox</h2>
+  
+  <form 
+    [formGroup]="SearchPostBoxForm"
+    (ngSubmit)="onSubmit(SearchPostBoxForm.value)"
+    class="ui form error">
+
+    <!-- 1. MAIN SEARCH BAR -->
+    <div class="field">
+      <label for="PostBoxName">Search by Postbox Name</label>
+      <div class="ui icon input">
+        <input 
+          type="text" 
+          id="PostBoxName" 
+          formControlName="PostBoxName"
+          placeholder="e.g. Central Station, Main St…"> 
+        <i class="search icon"></i> 
+      </div>
+    </div>
+
+    <div class="ui divider"></div>
+
+    <!-- 2. SIDE-BY-SIDE LAYOUT (Pills left, Dropdowns right) -->
+    <div class="ui stackable grid" style="align-items: flex-end;">
+      
+      <!-- LEFT SIDE: Region Pills -->
+      <div class="eight wide column" style="margin-bottom: 1rem;">
+        <div class="ui buttons">
+          <button type="button" class="ui button active" style="border-radius: 20px !important; background-color: #1b4332; color: white;">All regions</button>
+          <button type="button" class="ui basic button" style="border-radius: 20px !important; margin-left: 10px;">HONG KONG</button>
+          <button type="button" class="ui basic button" style="border-radius: 20px !important; margin-left: 10px;">KOWLOON</button>
+          <button type="button" class="ui basic button" style="border-radius: 20px !important; margin-left: 10px;">NEW TERRITORIES</button>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Dropdown Filters -->
+      <div class="eight wide column">
+        <div class="ui three column grid">
+          
+          <div class="column">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="district">District</label>
+              <select id="district" formControlName="district" class="ui dropdown">
+                <option value="">All districts</option>
+                <option value="central">Central</option>
+                <option value="wanchai">Wan Chai</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="column">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="weekday">Weekday Before</label>
+              <select id="weekday" formControlName="weekday" class="ui dropdown">
+                <option value="">Any time</option>
+                <option value="12pm">12:00 PM</option>
+                <option value="5pm">5:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="column">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="sort">Sort by</label>
+              <select id="sort" formControlName="sort" class="ui dropdown">
+                <option value="box">Box number</option>
+                <option value="time">Collection Time</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- 3. SUBMIT BUTTON -->
+    <button type="submit" class="ui button" style="margin-top: 1.5rem;">Submit</button>
+    
+  </form>
+</div>
