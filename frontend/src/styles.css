@@ -1,0 +1,292 @@
+/* ============================================================
+   PostBox HK - global design system
+   Palette: postal green + warm paper + amber accent
+   ============================================================ */
+:root {
+  --paper: #f6f5f0;
+  --surface: #ffffff;
+  --ink: #16211c;
+  --ink-2: #5c6862;
+  --ink-3: #8a948e;
+  --line: #e3e2d9;
+  --line-2: #efeee6;
+  --green: #0e4f3c;
+  --green-600: #14654d;
+  --green-tint: #e8f0eb;
+  --amber: #a96812;
+  --amber-tint: #fbf1e1;
+  --danger: #9c3a2e;
+  --danger-tint: #faedea;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(22, 33, 28, 0.05);
+  --shadow-md: 0 6px 20px rgba(22, 33, 28, 0.07);
+  --shadow-lg: 0 18px 48px rgba(22, 33, 28, 0.14);
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans', 'Noto Sans TC', -apple-system, 'Segoe UI', Roboto,
+    'Microsoft JhengHei', 'PingFang HK', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ---------------- buttons ---------------- */
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+  line-height: 1.4;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-600);
+  border-color: var(--green-600);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--line-2);
+  border-color: transparent;
+  color: var(--green-600);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: #e7cfc9;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-tint);
+  border-color: #d8b4ac;
+}
+
+/* ---------------- tags / badges ---------------- */
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--line-2);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tag.region {
+  background: var(--amber-tint);
+  color: var(--amber);
+}
+
+.boxno {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--green-tint);
+  color: var(--green);
+  border-radius: 7px;
+  padding: 7px 0;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- dialog ---------------- */
+.pb-dialog .mat-mdc-dialog-surface {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+}
+
+.modal-shell {
+  padding: 24px 26px 26px;
+}
+
+.modal-title {
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.modal-sub {
+  margin: 6px 0 18px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.modal-foot {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--line-2);
+}
+
+/* ---------------- forms ---------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.form-field.span2 {
+  grid-column: span 2;
+}
+
+.form-field label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.form-field input,
+.form-field select {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 11px;
+  outline: none;
+  background: var(--surface);
+  transition: 0.15s;
+  min-width: 0;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 3px rgba(20, 101, 77, 0.1);
+}
+
+.form-field input.ng-invalid.ng-touched,
+.form-field select.ng-invalid.ng-touched {
+  border-color: #d8b4ac;
+  background: #fefaf8;
+}
+
+.field-error {
+  font-size: 11.5px;
+  color: var(--danger);
+}
+
+.form-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: var(--danger-tint);
+  color: var(--danger);
+  border: 1px solid #e7cfc9;
+}
+
+/* ---------------- delete confirmation ---------------- */
+.confirm-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: #fcfbf7;
+}
+
+.confirm-card .boxno {
+  width: 56px;
+  flex: none;
+}
+
+.confirm-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.confirm-loc {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.confirm-meta {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field.span2 {
+    grid-column: span 1;
+  }
+}

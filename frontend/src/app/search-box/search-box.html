@@ -1,0 +1,63 @@
+<form class="search-panel" [formGroup]="form" (ngSubmit)="emit()">
+  <div class="searchline">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="M20 20l-3.6-3.6"></path>
+    </svg>
+    <input
+      type="search"
+      formControlName="keyword"
+      placeholder="Search by box number, street or district"
+      (keyup.enter)="emit()"
+    />
+  </div>
+
+  <div class="toolbar">
+    <div class="chips">
+      <button
+        type="button"
+        class="chip"
+        [class.is-active]="region() === ''"
+        (click)="selectRegion('')"
+      >
+        <span>All regions</span>
+      </button>
+      @for (item of REGIONS(); track item) {
+        <button
+          type="button"
+          class="chip"
+          [class.is-active]="region() === item"
+          (click)="selectRegion(item)"
+        >
+          <span>{{ item }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="toolbar-right">
+      <label class="field">
+        <span>District</span>
+        <select formControlName="districtEN">
+          <option value="">All districts</option>
+            @for (item of DISTRICTS(); track item) {
+              <option value="{{item}}">{{ item }}</option>
+            }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Weekday before</span>
+        <select formControlName="weekdayBefore">
+         <option value="">Any time</option>
+            @for (item of WEEKDAYBEFORE(); track item) {
+              <option value="{{item}}">{{ item }}</option>
+            }
+        </select>
+      </label>
+
+      <button type="button" class="btn btn-ghost" (click)="reset()">
+        <span>Reset filters</span>
+      </button>
+    </div>
+  </div>
+</form>

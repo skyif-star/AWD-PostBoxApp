@@ -1,0 +1,50 @@
+<div class="list-head">
+  <span class="count"><strong>{{ boxes.length }}</strong> records found</span>
+</div>
+
+@if (loading) {
+  <div class="list-state">Loading records…</div>
+}
+
+@if (!loading && boxes.length === 0) {
+  <div class="list-state">
+    <strong>No boxes match these filters</strong>
+    <span>Try a wider region, or clear the collection-time filter.</span>
+  </div>
+}
+
+<div class="result-list">
+  @for (box of boxes; track box.id) {
+    <button
+      type="button"
+      class="result"
+      [class.is-selected]="selectedId === box.id"
+      (click)="select(box)"
+    >
+      <span class="boxno">{{ box.boxNo }}</span>
+
+      <span class="result-main">
+        <span class="result-loc">{{ box.locationEN }}</span>
+        <span class="result-meta">
+          <span>{{ box.districtEN }}</span>
+          <span class="tag region">{{ box.regionEN }}</span>
+        </span>
+      </span>
+
+      <span class="times">
+        <span class="time">
+          <span class="time-lbl">Weekday</span>
+          <span class="time-val">{{ box.weekdayCollectionTime || '—' }}</span>
+        </span>
+        <span class="time">
+          <span class="time-lbl">Saturday</span>
+          <span class="time-val">{{ box.saturdayCollectionTime || '—' }}</span>
+        </span>
+      </span>
+
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  }
+</div>

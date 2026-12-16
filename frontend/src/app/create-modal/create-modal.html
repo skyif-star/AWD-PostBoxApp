@@ -1,0 +1,91 @@
+<div class="modal-shell">
+<h2 class="modal-title">Add a posting box</h2>
+<p class="modal-sub">The Chinese fields are optional — the API falls back to the English value.</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="boxNo">Box number</label>
+      <input id="boxNo" formControlName="boxNo" placeholder="e.g. 024A" />
+      @if (errorOf('boxNo')) {
+        <span class="field-error">{{ errorOf('boxNo') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="regionEN">Region</label>
+      <select id="regionEN" formControlName="regionEN">
+        @for (r of regions; track r.en) {
+          <option [value]="r.en">{{ r.en }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-field span2">
+      <label for="locationEN">Location (English)</label>
+      <input id="locationEN" formControlName="locationEN" placeholder="e.g. Paterson Street / Yee Wo Street" />
+      @if (errorOf('locationEN')) {
+        <span class="field-error">{{ errorOf('locationEN') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="locationTC">Location (Traditional Chinese)</label>
+      <input id="locationTC" formControlName="locationTC" placeholder="e.g. 百德新街／怡和街" />
+    </div>
+
+    <div class="form-field">
+      <label for="districtEN">District</label>
+      <select id="districtEN" formControlName="districtEN">
+        <option value="">Select a district</option>
+        @for (d of districts; track d.en) {
+          <option [value]="d.en">{{ d.en }}</option>
+        }
+      </select>
+      @if (errorOf('districtEN')) {
+        <span class="field-error">{{ errorOf('districtEN') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="weekdayCollectionTime">Weekday collection</label>
+      <input id="weekdayCollectionTime" type="time" formControlName="weekdayCollectionTime" />
+      @if (errorOf('weekdayCollectionTime')) {
+        <span class="field-error">{{ errorOf('weekdayCollectionTime') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="saturdayCollectionTime">Saturday collection</label>
+      <input id="saturdayCollectionTime" type="time" formControlName="saturdayCollectionTime" />
+    </div>
+
+    <div class="form-field">
+      <label for="latitude">Latitude</label>
+      <input id="latitude" formControlName="latitude" placeholder="22.27996" />
+      @if (errorOf('latitude')) {
+        <span class="field-error">{{ errorOf('latitude') }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="longitude">Longitude</label>
+      <input id="longitude" formControlName="longitude" placeholder="114.18566" />
+      @if (errorOf('longitude')) {
+        <span class="field-error">{{ errorOf('longitude') }}</span>
+      }
+    </div>
+  </div>
+
+  @if (message) {
+    <div class="form-note">{{ message }}</div>
+  }
+
+  <div class="modal-foot">
+    <button type="button" class="btn" (click)="close()">Cancel</button>
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving…' : 'Save record' }}
+    </button>
+  </div>
+</form>
+</div>

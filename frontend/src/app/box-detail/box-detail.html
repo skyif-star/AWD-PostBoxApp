@@ -1,0 +1,70 @@
+@if (box) {
+  <div class="detail">
+    <div class="detail-top">
+      <div class="detail-eyebrow">Street posting box</div>
+      <div class="detail-boxno">{{ box.boxNo }}</div>
+      <div class="detail-loc">{{ box.locationEN }}</div>
+      @if (box.locationTC) {
+        <div class="detail-loc-alt">{{ box.locationTC }}</div>
+      }
+      <div class="detail-tags">
+        <span class="tag">{{ box.districtEN }}</span>
+        <span class="tag region">{{ box.regionEN }}</span>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <div class="detail-row">
+        <span class="detail-label">Collection time</span>
+        <div class="timecards">
+          <div class="timecard">
+            <span class="t-label">Weekday</span>
+            <span class="t-val">{{ box.weekdayCollectionTime || '—' }}</span>
+          </div>
+          <div class="timecard">
+            <span class="t-label">Saturday</span>
+            @if (box.saturdayCollectionTime) {
+              <span class="t-val">{{ box.saturdayCollectionTime }}</span>
+            } @else {
+              <span class="t-val muted">No collection</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <span class="detail-label">Coordinates</span>
+        <div class="coords">
+          <span class="coord">{{ box.latitude }} N</span>
+          <span class="coord">{{ box.longitude }} E</span>
+        </div>
+      </div>
+      
+    </div>
+
+      
+      <!-- <a href="'https://www.google.com/maps?q={{box.latitude }},{{ box.longitude }}" target="_blank" style="display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; color: inherit; margin-bottom: 30px;">
+        
+       
+        <span style="font-size: 12px; color: #145a3e; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px;">
+          Press me to see it in Google Map
+        </span>
+      </a> -->
+    
+
+    <div class="detail-actions">
+      <button type="button" class="btn btn-primary" (click)="editEvent.emit(box)">Edit record</button>
+      <button type="button" class="btn btn-danger" (click)="deleteEvent.emit(box)">Delete</button>
+    </div>
+  </div>
+} @else {
+  <div class="detail-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16v13H4z" />
+      <path d="M8 7V4h8v3" />
+      <path d="M7 12h10" />
+    </svg>
+    <strong>Select a record</strong>
+    <span>Choose a box from the list to see its location, district and collection times.</span>
+  </div>
+}

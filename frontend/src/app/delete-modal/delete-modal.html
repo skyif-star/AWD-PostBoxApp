@@ -1,0 +1,23 @@
+<div class="modal-shell">
+<h2 class="modal-title">Delete this record?</h2>
+<p class="modal-sub">This will permanently remove the box from the database. The action cannot be undone.</p>
+
+<div class="confirm-card">
+  <span class="boxno">{{ record.boxNo }}</span>
+  <span class="confirm-main">
+    <span class="confirm-loc">{{ record.locationEN }}</span>
+    <span class="confirm-meta">{{ record.districtEN }} · {{ record.regionEN }}</span>
+  </span>
+</div>
+
+@if (message) {
+  <div class="form-note">{{ message }}</div>
+}
+
+<div class="modal-foot">
+  <button type="button" class="btn" (click)="close()">Cancel</button>
+  <button type="button" class="btn btn-danger" [disabled]="submitting" (click)="confirm()">
+    {{ submitting ? 'Deleting…' : 'Delete record' }}
+  </button>
+</div>
+</div>
