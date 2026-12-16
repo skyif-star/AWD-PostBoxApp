@@ -77,7 +77,7 @@ export class SearchBox implements OnInit  {
   }
 
   private loadDistricts(): void {
-    let url = "http://localhost/what/getDistrict.php";
+    let url = "http://localhost/GetData/getDistrict.php";
 
     this.http.get(url).subscribe({
         next: (res: any) => {
@@ -98,7 +98,7 @@ export class SearchBox implements OnInit  {
 
   private loadRegions(): void {
    
-    let url = "http://localhost/what/getRegion.php";
+    let url = "http://localhost/GetData/getRegions.php";
 
     this.http.get(url).subscribe({
         next: (res: any) => {
@@ -117,7 +117,7 @@ export class SearchBox implements OnInit  {
   }
 
   private loadgetWeekdayBefore(): void {
-    let url = "http://localhost/what/getWeekdayBefore.php";
+    let url = "http://localhost/GetData/getWeekdayBefore.php";
 
     this.http.get(url).subscribe({
         next: (res: any) => {
