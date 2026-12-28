@@ -117,7 +117,7 @@ export class SearchBox implements OnInit  {
   }
 
   private loadgetWeekdayBefore(): void {
-    let url = "http://localhost/GetData/getWeekdayBefore.php";
+    let url = "http://localhost/GetData/getweekdayBefore.php";
 
     this.http.get(url).subscribe({
         next: (res: any) => {

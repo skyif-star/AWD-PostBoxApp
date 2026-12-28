@@ -115,14 +115,14 @@ export class App {
     return 'Unable to reach the API. Is the Express server running on port 8888?';
   }
 
-  /**
-   * The API supports region and region + collection time.
-   * District and keyword are therefore filtered on the client.
-   */
+  /** Apply client-side criteria that the API cannot combine with an all-region search. */
   private applyLocalFilters(list: StreetBox[], criteria: SearchCriteria): StreetBox[] {
     const keyword = (criteria.keyword ?? '').trim().toLowerCase();
     return list.filter((box) => {
       if (criteria.districtEN && box.districtEN !== criteria.districtEN) {
+        return false;
+      }
+      if (criteria.weekdayBefore && box.weekdayCollectionTime > criteria.weekdayBefore) {
         return false;
       }
       if (!keyword) {
