@@ -45,10 +45,10 @@ export class BoxService {
       .pipe(map((res) => this.assertOk(res)));
   }
 
-  /** DELETE /:longitude - the server deletes by longitude */
-  remove(longitude: string | number): Observable<unknown> {
+  /** DELETE /id/:id - delete one record by its primary key */
+  remove(id: number): Observable<unknown> {
     return this.http
-      .delete<unknown>(this.base + '/' + encodeURIComponent(String(longitude)))
+      .delete<unknown>(this.base + '/id/' + encodeURIComponent(String(id)))
       .pipe(map((res) => this.assertOk(res)));
   }
 

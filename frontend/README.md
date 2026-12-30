@@ -25,8 +25,9 @@ npm start          # ng serve on http://localhost:4200
 
 The Express server must be running on port 8888. `proxy.conf.json` forwards every `/api/...`
 request to it and strips the `/api` prefix, so no CORS configuration is needed. The search
-filters (region, district and weekday collection time) are derived from the same API records;
-the frontend does not call the legacy PHP scripts under `GetData/`:
+filters (region, district and weekday collection time) are derived from the same API records
+and from the static region dictionary in `region-data.ts`; the legacy PHP scripts that the
+skeleton relied on have been removed from the repository:
 
 ```
 /api/regionEN/HONG%20KONG   ->   http://localhost:8888/regionEN/HONG KONG

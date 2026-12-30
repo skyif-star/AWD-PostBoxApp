@@ -19,7 +19,7 @@ export class DeleteModal {
 
   confirm(): void {
     this.submitting = true;
-    this.service.remove(this.box.longitude).subscribe({
+    this.service.remove(this.box.id).subscribe({
       next: () => {
         this.submitting = false;
         this.dialogRef.close(true);
