@@ -22,7 +22,7 @@
       >
         <span>All regions</span>
       </button>
-      @for (item of REGIONS(); track item) {
+      @for (item of regions; track item) {
         <button
           type="button"
           class="chip"
@@ -39,7 +39,7 @@
         <span>District</span>
         <select formControlName="districtEN">
           <option value="">All districts</option>
-            @for (item of DISTRICTS(); track item) {
+            @for (item of districts; track item) {
               <option value="{{item}}">{{ item }}</option>
             }
         </select>
@@ -49,7 +49,7 @@
         <span>Weekday before</span>
         <select formControlName="weekdayBefore">
          <option value="">Any time</option>
-            @for (item of WEEKDAYBEFORE(); track item) {
+            @for (item of weekdayBeforeOptions; track item) {
               <option value="{{item}}">{{ item }}</option>
             }
         </select>

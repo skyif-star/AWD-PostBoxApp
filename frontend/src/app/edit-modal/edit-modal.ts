@@ -60,7 +60,7 @@ export class EditModal {
     return 'Invalid value';
   }
 
-  private buildPayload(v: Record<string, any>): Record<string, string> {
+  private buildPayload(v: Record<string, any>): Omit<StreetBox, 'id'> {
     const district = findDistrict(v['districtEN'] ?? '');
     const region = findRegion(v['regionEN'] ?? '');
     return {
@@ -89,8 +89,8 @@ export class EditModal {
     }
 
     const current = this.buildPayload(this.form.getRawValue());
-    const patch: Record<string, string> = {};
-    Object.keys(current).forEach((key) => {
+    const patch: Partial<Omit<StreetBox, 'id'>> = {};
+    (Object.keys(current) as Array<keyof typeof current>).forEach((key) => {
       if (current[key] !== this.original[key]) {
         patch[key] = current[key];
       }
@@ -102,7 +102,7 @@ export class EditModal {
     }
 
     this.submitting = true;
-    this.service.update(current as unknown as Partial<StreetBox>).subscribe({
+    this.service.update(this.box.id, patch).subscribe({
       next: () => {
         this.submitting = false;
         this.dialogRef.close(true);

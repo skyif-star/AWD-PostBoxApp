@@ -24,7 +24,9 @@ npm start          # ng serve on http://localhost:4200
 ```
 
 The Express server must be running on port 8888. `proxy.conf.json` forwards every `/api/...`
-request to it and strips the `/api` prefix, so no CORS configuration is needed:
+request to it and strips the `/api` prefix, so no CORS configuration is needed. The search
+filters (region, district and weekday collection time) are derived from the same API records;
+the frontend does not call the legacy PHP scripts under `GetData/`:
 
 ```
 /api/regionEN/HONG%20KONG   ->   http://localhost:8888/regionEN/HONG KONG
@@ -74,7 +76,8 @@ weekdayCollectionTime, saturdayCollectionTime`.
 
 `src/app/region-data.ts` holds the 18 districts and 3 regions, each with its Traditional and
 Simplified Chinese name, so the Chinese columns are filled automatically when a record is
-created or edited.
+created or edited. Search filter choices are loaded from the Express API so they stay aligned
+with the records being searched.
 
 ## What is implemented
 

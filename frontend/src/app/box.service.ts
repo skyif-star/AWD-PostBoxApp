@@ -38,12 +38,11 @@ export class BoxService {
     return this.http.post<unknown>(this.base + '/', payload).pipe(map((res) => this.assertOk(res)));
   }
 
-  /**
-   * PUT /  - the server updates every column and matches the row on boxNo,
-   * so the whole record has to be sent, not just the changed fields.
-   */
-  update(payload: Partial<StreetBox>): Observable<unknown> {
-    return this.http.put<unknown>(this.base + '/', payload).pipe(map((res) => this.assertOk(res)));
+  /** PUT /id/:id - update only the fields supplied in the request body. */
+  update(id: number, payload: Partial<Omit<StreetBox, 'id'>>): Observable<unknown> {
+    return this.http
+      .put<unknown>(this.base + '/id/' + encodeURIComponent(String(id)), payload)
+      .pipe(map((res) => this.assertOk(res)));
   }
 
   /** DELETE /:longitude - the server deletes by longitude */

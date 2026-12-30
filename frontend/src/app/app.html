@@ -30,7 +30,13 @@
     </p>
   </section>
 
-  <app-search-box [loading]="loading()" (searchEvent)="onSearch($event)"></app-search-box>
+  <app-search-box
+    [loading]="loading()"
+    [regions]="regions()"
+    [districts]="districts()"
+    [weekdayBeforeOptions]="weekdayBeforeOptions()"
+    (searchEvent)="onSearch($event)"
+  ></app-search-box>
 
   @if (errorMessage()) {
     <div class="alert">

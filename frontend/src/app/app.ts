@@ -28,6 +28,9 @@ export class App {
   });
   readonly loading = signal(false);
   readonly errorMessage = signal('');
+  readonly regions = signal<string[]>([]);
+  readonly districts = signal<string[]>([]);
+  readonly weekdayBeforeOptions = signal<string[]>([]);
 
   private criteria: SearchCriteria = { ...EMPTY_CRITERIA };
 
@@ -50,6 +53,7 @@ export class App {
       .afterClosed()
       .subscribe((changed) => {
         if (changed) {
+          this.refreshFilterOptions();
           this.runSearch(this.criteria);
         }
       });
@@ -61,6 +65,7 @@ export class App {
       .afterClosed()
       .subscribe((changed) => {
         if (changed) {
+          this.refreshFilterOptions();
           this.runSearch(this.criteria);
         }
       });
@@ -72,6 +77,7 @@ export class App {
       .afterClosed()
       .subscribe((changed) => {
         if (changed) {
+          this.refreshFilterOptions();
           this.runSearch(this.criteria);
         }
       });
@@ -83,6 +89,9 @@ export class App {
 
     this.service.search(criteria).subscribe({
       next: (list) => {
+        if (this.isEmptyCriteria(criteria)) {
+          this.setFilterOptions(list);
+        }
         const filtered = this.applyLocalFilters(list, criteria);
         this.results.set(filtered);
         this.loading.set(false);
@@ -98,6 +107,29 @@ export class App {
         this.errorMessage.set(this.describeError(err));
       },
     });
+  }
+
+  private refreshFilterOptions(): void {
+    this.service.search(EMPTY_CRITERIA).subscribe({
+      next: (list) => this.setFilterOptions(list),
+      error: (err: unknown) => this.errorMessage.set(this.describeError(err)),
+    });
+  }
+
+  private isEmptyCriteria(criteria: SearchCriteria): boolean {
+    return !criteria.regionEN && !criteria.districtEN && !criteria.weekdayBefore && !criteria.keyword;
+  }
+
+  private setFilterOptions(list: StreetBox[]): void {
+    this.regions.set(this.uniqueValues(list.map((box) => box.regionEN)));
+    this.districts.set(this.uniqueValues(list.map((box) => box.districtEN)));
+    this.weekdayBeforeOptions.set(
+      this.uniqueValues(list.map((box) => box.weekdayCollectionTime)),
+    );
+  }
+
+  private uniqueValues(values: string[]): string[] {
+    return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
   }
 
   private describeError(err: unknown): string {
